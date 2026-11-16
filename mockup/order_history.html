@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Order history | Café Calle Ocho</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+    >
+    <style>
+      .order-history {
+        padding-inline-start: 0;
+        list-style: none;
+      }
+
+      .order-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .order-card p,
+      .order-card button {
+        margin-bottom: 0;
+      }
+
+      .order-card button {
+        width: auto;
+        flex: 0 0 auto;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>Order history</h1>
+      </header>
+
+      <section aria-label="Past orders">
+        <ol class="order-history">
+          <li>
+            <article class="order-card">
+              <p>Tea, Cookie</p>
+              <button type="button">Buy</button>
+            </article>
+          </li>
+          <li>
+            <article class="order-card">
+              <p>Coffee, Cookie x2</p>
+              <button type="button">Buy</button>
+            </article>
+          </li>
+          <li>
+            <article class="order-card">
+              <p>Coffee</p>
+              <button type="button">Buy</button>
+            </article>
+          </li>
+        </ol>
+      </section>
+    </main>
+  </body>
+</html>

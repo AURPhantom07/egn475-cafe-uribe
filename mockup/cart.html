@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cart | Café Calle Ocho</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+    >
+    <style>
+      .order-items {
+        padding-inline-start: 0;
+        list-style: none;
+      }
+
+      .order-items li {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>Cart</h1>
+      </header>
+
+      <section aria-labelledby="order-heading">
+        <h2 id="order-heading">Your order:</h2>
+        <article aria-label="Order items">
+          <ul class="order-items">
+            <li>
+              <span>Cookies (x3)</span>
+              <span>$4.50</span>
+            </li>
+          </ul>
+        </article>
+      </section>
+
+      <section aria-label="Order total">
+        <p><strong>Total:</strong> $4.50</p>
+      </section>
+
+      <a href="order_history.html" role="button">Proceed to payment</a>
+    </main>
+  </body>
+</html>

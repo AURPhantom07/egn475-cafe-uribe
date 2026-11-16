@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Menu | Café Calle Ocho</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+    >
+    <style>
+      body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      main {
+        flex: 1;
+      }
+
+      footer {
+        margin-top: auto;
+        border-top: 1px solid var(--pico-muted-border-color);
+      }
+
+      .cart-count {
+        display: grid;
+        width: 2.5rem;
+        aspect-ratio: 1;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--pico-primary-background);
+        color: var(--pico-primary-inverse);
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>Menu</h1>
+      </header>
+
+      <section class="grid" aria-label="Menu items">
+        <article>
+          <h2>Coffee</h2>
+          <p>$3.00</p>
+          <button type="button" aria-label="Add Coffee to cart">+</button>
+        </article>
+
+        <article>
+          <h2>Bread</h2>
+          <p>$2.50</p>
+          <button type="button" aria-label="Add Bread to cart">+</button>
+        </article>
+
+        <article aria-disabled="true">
+          <h2>Tea</h2>
+          <p>$2.00</p>
+          <p><strong>Sold out</strong></p>
+          <button type="button" aria-label="Tea is sold out" disabled>x</button>
+        </article>
+
+        <article>
+          <h2>Cookies</h2>
+          <p>$1.50</p>
+          <button type="button" aria-label="Add Cookies to cart">+</button>
+        </article>
+      </section>
+    </main>
+
+    <footer class="container">
+      <nav aria-label="Order navigation">
+        <ul>
+          <li><a href="cart.html" role="button">Go to Cart</a></li>
+          <li><span class="cart-count" aria-label="1 item in cart">1</span></li>
+        </ul>
+      </nav>
+    </footer>
+  </body>
+</html>
