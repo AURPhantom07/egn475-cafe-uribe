@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Menu manager | Café Calle Ocho</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+    >
+    <style>
+      .menu-item {
+        margin-bottom: 1rem;
+      }
+
+      .menu-item summary {
+        font-size: 1.25rem;
+        font-weight: 600;
+      }
+
+      .availability {
+        width: auto;
+        background-color: #278044;
+        border-color: #278044;
+      }
+
+      .remove-item {
+        width: auto;
+        background-color: #b42318;
+        border-color: #b42318;
+      }
+
+      .item-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+
+      .item-actions button {
+        width: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>Menu manager</h1>
+      </header>
+
+      <section aria-label="Manage menu items">
+        <details class="menu-item" open>
+          <summary>Coffee</summary>
+          <form>
+            <label for="coffee-units">Units available</label>
+            <input id="coffee-units" name="units" type="number" value="20">
+
+            <div class="item-actions">
+              <button
+                class="availability"
+                type="button"
+                aria-label="Mark Coffee as unavailable"
+              >Ava</button>
+              <button type="button">Change description</button>
+              <button class="remove-item" type="button">Remove from Menu</button>
+            </div>
+          </form>
+        </details>
+
+        <details class="menu-item">
+          <summary>Tea <span aria-hidden="true">↑</span></summary>
+        </details>
+
+        <details class="menu-item">
+          <summary>Cookies <span aria-hidden="true">↑</span></summary>
+        </details>
+      </section>
+    </main>
+  </body>
+</html>

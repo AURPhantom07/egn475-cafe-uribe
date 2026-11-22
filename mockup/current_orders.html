@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Current Orders | Café Calle Ocho</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+    >
+    <style>
+      .orders-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+        gap: 1rem;
+      }
+
+      .order-card {
+        margin: 0;
+        border: 1px solid var(--pico-muted-border-color);
+      }
+
+      .order-card h2 {
+        margin-bottom: 0.75rem;
+      }
+
+      .order-card p:last-child {
+        margin-bottom: 0;
+      }
+
+      .order-card--done {
+        background-color: #d7f0dc;
+      }
+
+      .order-card--preparing {
+        background-color: #d9eaff;
+      }
+
+      .order-card--hold {
+        background-color: #fff;
+        color: #181c25;
+      }
+
+      .order-card--cancelled {
+        background-color: #f5d6d6;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>Current Orders</h1>
+      </header>
+
+      <section class="orders-grid" aria-label="Orders by status">
+        <article class="order-card order-card--done">
+          <h2>Done</h2>
+          <p>Coffee - Done</p>
+          <p>Tea - Done</p>
+        </article>
+
+        <article class="order-card order-card--preparing">
+          <h2>Preparing</h2>
+          <p>Cookies x3 - Preparing order...</p>
+        </article>
+
+        <article class="order-card order-card--hold">
+          <h2>Hold</h2>
+          <p>Coffee - Hold</p>
+        </article>
+
+        <article class="order-card order-card--cancelled">
+          <h2>Cancelled</h2>
+          <p>Tea - Cancelled</p>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
