@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome | Café Calle Ocho{% endblock %}
+
+{% block content %}
+<h1>Welcome to Café Calle Ocho</h1>
+<p>Enjoy a taste of Café Calle Ocho. Browse our menu or place an order.</p>
+<a href="{{ url_for('menu') }}" role="button">View Menu</a>
+<a href="{{ url_for('new_order') }}" role="button">Place an Order</a>
+{% endblock %}

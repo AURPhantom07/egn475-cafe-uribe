@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Place an Order | Café Calle Ocho{% endblock %}
+
+{% block content %}
+<header>
+  <h1>Place an Order</h1>
+</header>
+
+<form>
+  <label for="name">Name</label>
+  <input type="text" id="name" name="name">
+
+  <label for="item">Item</label>
+  <select id="item" name="item">
+    {% for item in items %}
+    <option value="{{ item.id }}">{{ item.name }}</option>
+    {% endfor %}
+  </select>
+
+  <label for="quantity">Quantity</label>
+  <input type="number" id="quantity" name="quantity">
+</form>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Current Orders | Café Calle Ocho{% endblock %}
+
+{% block content %}
+<style>
+  .orders-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1rem;
+  }
+
+  .order-card {
+    margin: 0;
+    border: 1px solid var(--pico-muted-border-color);
+  }
+
+  .order-card h2 {
+    margin-bottom: 0.75rem;
+  }
+
+  .order-card p:last-child {
+    margin-bottom: 0;
+  }
+</style>
+
+<header>
+  <h1>Current Orders</h1>
+</header>
+
+<section class="orders-grid" aria-label="Orders by status">
+  {% for order in orders %}
+  <article class="order-card" style="background-color: {{ order.color }};">
+    <h2>{{ order.status }}</h2>
+    <p>{{ order["items"] }}</p>
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

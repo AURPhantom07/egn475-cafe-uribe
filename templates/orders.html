@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Order history | Café Calle Ocho{% endblock %}
+
+{% block content %}
+<header>
+  <h1>Order history</h1>
+</header>
+
+<section aria-label="Past orders">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Order</th>
+        <th scope="col">Date</th>
+        <th scope="col">Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for order in history %}
+      <tr>
+        <td>{{ order.id }}</td>
+        <td>{{ order.date }}</td>
+        <td>${{ "%.2f"|format(order.total_cents / 100) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

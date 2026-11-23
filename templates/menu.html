@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Menu | Café Calle Ocho{% endblock %}
+
+{% block content %}
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  main {
+    flex: 1;
+  }
+
+  footer {
+    margin-top: auto;
+    border-top: 1px solid var(--pico-muted-border-color);
+  }
+
+  .cart-count {
+    display: grid;
+    width: 2.5rem;
+    aspect-ratio: 1;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--pico-primary-background);
+    color: var(--pico-primary-inverse);
+    font-weight: 700;
+  }
+</style>
+
+<header>
+  <h1>Menu</h1>
+</header>
+
+<section class="grid" aria-label="Menu items">
+  {% for item in items %}
+  <article>
+    <h2>{{ item.name }}</h2>
+    <p>${{ "%.2f"|format(item.price_cents / 100) }}</p>
+    <button type="button" aria-label="Add {{ item.name }} to cart">+</button>
+  </article>
+  {% endfor %}
+</section>
+
+<footer class="container">
+  <nav aria-label="Order navigation">
+    <ul>
+      <li><a href="{{ url_for('new_order') }}" role="button">Go to Cart</a></li>
+      <li><span class="cart-count" aria-label="1 item in cart">1</span></li>
+    </ul>
+  </nav>
+</footer>
+{% endblock %}
