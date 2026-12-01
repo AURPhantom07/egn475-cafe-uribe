@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!doctype html>
 <html lang="en">
   <head>
@@ -48,3 +49,55 @@
     </main>
   </body>
 </html>
+=======
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Total Sales | Café Calle Ocho</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+    >
+    <style>
+      .sales-list {
+        padding-inline-start: 0;
+        list-style: none;
+      }
+
+      .sales-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1rem;
+        padding: 1rem;
+        border: 1px solid var(--pico-muted-border-color);
+        border-radius: var(--pico-border-radius);
+        background: var(--pico-card-background-color);
+      }
+
+      .sales-card span {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>Total Sales</h1>
+      </header>
+
+      <section aria-label="Sales by item">
+        <ul class="sales-list">
+          <li class="sales-card"><span>Coffee</span><span>40</span></li>
+          <li class="sales-card"><span>Tea</span><span>15</span></li>
+          <li class="sales-card"><span>Cookies</span><span>10</span></li>
+          <li class="sales-card"><span>Bread</span><span>25</span></li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>
+>>>>>>> 39522f00381b535b755acd6dfcecafbf30337d15
