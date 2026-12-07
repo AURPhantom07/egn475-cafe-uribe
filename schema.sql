@@ -8,7 +8,8 @@ CREATE TABLE items (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
     category TEXT NOT NULL,
-    price_cents INTEGER NOT NULL CHECK (price_cents >= 0)
+    price_cents INTEGER NOT NULL CHECK (price_cents >= 0),
+    available INTEGER NOT NULL DEFAULT 1
 );
 
 CREATE TABLE orders (

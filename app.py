@@ -1,21 +1,19 @@
 # Alejandro Uribe
 
 # Importing from Flask
-from flask import Flask, render_template, abort
+import os
+import db
+from db import get_db
+from flask import Flask, render_template, abort, redirect, request, url_for
 
 # Creating the Flask application object
 app = Flask(__name__)
 
-# --- SAMPLE DATA ---
-SAMPLE_ITEMS = [
-    {"id": 1, "name": "Café con leche", "category": "Drinks", "price_cents": 350},
-    {"id": 2, "name": "Coffee", "category": "Drinks", "price_cents": 300},
-    {"id": 3, "name": "Tea", "category": "Drinks", "price_cents": 200},
-    {"id": 4, "name": "Cookies", "category": "Bakery", "price_cents": 150},
-    {"id": 5, "name": "Bread", "category": "Bakery", "price_cents": 250},
-    {"id": 6, "name": "Cuban Sandwich", "category": "Food", "price_cents": 750},
-]
+app.config["DATABASE"] = os.path.join(app.instance_path, "cafe.sqlite")
+os.makedirs(app.instance_path, exist_ok=True)
+db.init_app(app)
 
+# --- SAMPLE DATA ---
 SAMPLE_ORDERS = [
     {"id": 101, "items": "Coffee, Bread", "status": "Done", "color": "green"},
     {"id": 102, "items": "Cookies x3", "status": "Preparing order...", "color": "blue"},
@@ -36,18 +34,47 @@ def index():
 
 @app.route("/menu")
 def menu():
-    return render_template("menu.html", items=SAMPLE_ITEMS)
+    items = get_db().execute(
+        "SELECT id, name, category, price_cents FROM items ORDER BY name"
+    ).fetchall()
+    return render_template("menu.html", items=items)
+
+@app.route("/admin/menu/new", methods=["GET", "POST"])
+def add_item():
+    if request.method == "POST":
+        name = request.form.get("name", "").strip()
+        category = request.form.get("category", "")
+        price = request.form.get("price", "0")
+
+        if not name:
+            return "Name cannot be empty"
+
+        price_cents = int(float(price) * 100)
+        db = get_db()
+        db.execute(
+            "INSERT INTO items (name, category, price_cents, available) VALUES (?, ?, ?, 1)",
+            (name, category, price_cents),
+        )
+        db.commit()
+        return redirect(url_for("menu"))
+
+    return render_template("add_item.html")
 
 @app.route("/menu/<int:item_id>")
 def item_detail(item_id):
-    item = next((i for i in SAMPLE_ITEMS if i["id"] == item_id), None)
+    item = get_db().execute(
+        "SELECT * FROM items WHERE id = ?", (item_id,)
+    ).fetchone()
     if item is None:
         abort(404)
     return render_template("item.html", item=item)
 
 @app.route("/order/new")
 def new_order():
-    return render_template("order_new.html", items=SAMPLE_ITEMS)
+    items = get_db().execute(
+        "SELECT id, name, category, price_cents FROM items ORDER BY name"
+    ).fetchall()
+    return render_template("order_new.html", items=items)
 
 @app.route("/kitchen")
 def kitchen():
