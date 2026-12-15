@@ -35,10 +35,10 @@ INSERT INTO items (name, category, price_cents) VALUES
     ('Cuban Sandwich', 'Food', 750);
 
 INSERT INTO orders (items, status, color) VALUES
-    ('Coffee, Bread', 'Done', 'green'),
-    ('Cookies x3', 'Preparing order...', 'blue'),
-    ('Tea x2', 'Cancelled', 'red'),
-    ('Coffee', 'Hold', 'white');
+    ('Coffee, Bread', 'ready', '#2e7d32'),          -- Dark green
+    ('Cookies x3', 'preparing', '#1565c0'),         -- Dark blue
+    ('Tea x2', 'received', '#616161'),              -- Medium grey
+    ('Coffee', 'picked up', '#424242');             -- Dark grey
 
 INSERT INTO history (id, date, total_cents) VALUES
     (1, '2023-10-25', 450),

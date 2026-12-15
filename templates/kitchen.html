@@ -30,9 +30,23 @@
 
 <section class="orders-grid" aria-label="Orders by status">
   {% for order in orders %}
-  <article class="order-card" style="background-color: {{ order.color }};">
-    <h2>{{ order.status }}</h2>
-    <p>{{ order["items"] }}</p>
+  <article class="order-card" style="background-color: {{ order.color }}; color: white;">
+    
+    <!-- Show the items in the order -->
+    <h2 style="color: white;">{{ order["items"] }}</h2>
+    
+    <!-- Show the current status as a badge/text -->
+    <p style="color: white;"><strong>Status:</strong> {{ order.status }}</p>
+
+    <!-- Show the button ONLY if the order isn't finished yet -->
+    {% if order.status.lower() in ['received', 'preparing', 'ready'] %}
+      <form method="post" action="{{ url_for('next_order_status', order_id=order.id) }}" style="margin-top: 0.5rem;">
+        <button type="submit" class="secondary">Move to Next Step</button>
+      </form>
+    {% else %}
+      <p style="color: white;"><em>Order complete.</em></p>
+    {% endif %}
+
   </article>
   {% endfor %}
 </section>
