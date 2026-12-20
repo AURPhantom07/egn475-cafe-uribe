@@ -1,8 +1,16 @@
+DROP TABLE IF EXISTS users;
 DROP TABLE IF EXISTS history;
 DROP TABLE IF EXISTS orders;
 DROP TABLE IF EXISTS items;
 
 PRAGMA foreign_keys = ON;
+
+CREATE TABLE users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username TEXT UNIQUE NOT NULL,
+    password_hash TEXT NOT NULL,
+    role TEXT NOT NULL CHECK (role IN ('customer', 'staff'))
+);
 
 CREATE TABLE items (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -16,7 +24,8 @@ CREATE TABLE orders (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     items TEXT NOT NULL,
     status TEXT NOT NULL,
-    color TEXT NOT NULL
+    color TEXT NOT NULL,
+    user_id INTEGER REFERENCES users (id)
 );
 
 CREATE TABLE history (
@@ -34,11 +43,14 @@ INSERT INTO items (name, category, price_cents) VALUES
     ('Bread', 'Bakery', 250),
     ('Cuban Sandwich', 'Food', 750);
 
-INSERT INTO orders (items, status, color) VALUES
-    ('Coffee, Bread', 'ready', '#2e7d32'),          -- Dark green
-    ('Cookies x3', 'preparing', '#1565c0'),         -- Dark blue
-    ('Tea x2', 'received', '#616161'),              -- Medium grey
-    ('Coffee', 'picked up', '#424242');             -- Dark grey
+INSERT INTO users (id, username, password_hash, role) VALUES
+    (1, 'customer1', 'placeholder', 'customer');
+
+INSERT INTO orders (items, status, color, user_id) VALUES
+    ('Coffee, Bread', 'ready', '#2e7d32', 1),          -- Dark green
+    ('Cookies x3', 'preparing', '#1565c0', 1),         -- Dark blue
+    ('Tea x2', 'received', '#616161', 1),              -- Medium grey
+    ('Coffee', 'picked up', '#424242', 1);             -- Dark grey
 
 INSERT INTO history (id, date, total_cents) VALUES
     (1, '2023-10-25', 450),

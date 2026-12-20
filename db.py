@@ -25,6 +25,18 @@ def init_db():
     with current_app.open_resource("schema.sql") as schema_file:
         db.executescript(schema_file.read().decode("utf8"))
 
+    from werkzeug.security import generate_password_hash
+
+    db.execute(
+        "UPDATE users SET password_hash = ? WHERE username = ?",
+        (generate_password_hash("customer123"), "customer1"),
+    )
+    db.execute(
+        "INSERT INTO users (username, password_hash, role) VALUES (?, ?, ?)",
+        ("staff", generate_password_hash("staff123"), "staff"),
+    )
+    db.commit()
+
 
 @click.command("init-db")
 def init_db_command():

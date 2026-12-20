@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block title %}Page not found | Café Calle Ocho{% endblock %}
+
+{% block content %}
+<article>
+  <h1>Page not found</h1>
+  <p>Sorry, we couldn't find that page. You can head back to the <a href="{{ url_for('menu') }}">menu</a>.</p>
+</article>
+{% endblock %}

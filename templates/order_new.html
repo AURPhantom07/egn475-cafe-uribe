@@ -7,18 +7,17 @@
   <h1>Place an Order</h1>
 </header>
 
-<form>
-  <label for="name">Name</label>
-  <input type="text" id="name" name="name">
-
+<form method="post" action="{{ url_for('new_order') }}">
   <label for="item">Item</label>
-  <select id="item" name="item">
+  <select id="item" name="item" required>
     {% for item in items %}
     <option value="{{ item.id }}">{{ item.name }} - {{ "$%.2f"|format(item.price_cents / 100) }}</option>
     {% endfor %}
   </select>
 
   <label for="quantity">Quantity</label>
-  <input type="number" id="quantity" name="quantity">
+  <input type="number" id="quantity" name="quantity" min="1" value="1" required>
+
+  <button type="submit">Place Order</button>
 </form>
 {% endblock %}
