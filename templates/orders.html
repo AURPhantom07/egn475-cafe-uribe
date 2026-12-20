@@ -1,13 +1,32 @@
 {% extends "base.html" %}
 
-{% block title %}Order history | Café Calle Ocho{% endblock %}
+{% block title %}My Orders | Café Calle Ocho{% endblock %}
 
 {% block content %}
 <header>
-  <h1>Order history</h1>
+  <h1>My Orders</h1>
 </header>
 
-<section aria-label="Past orders">
+<style>
+  .order-status {
+    display: inline-block;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+  .status-received { background-color: #e8eef5; color: #284b70; }
+  .status-preparing { background-color: #fff0c2; color: #674b00; }
+  .status-ready { background-color: #d7f0dc; color: #14532d; }
+  .status-complete { background-color: #e7e7e7; color: #444; }
+</style>
+
+{% if orders | selectattr('status', 'equalto', 'ready') | list %}
+<article role="status" aria-live="polite" style="border-left: 6px solid #2e7d32; background-color: #e8f5e9;">
+  <strong>Your order is ready for pickup!</strong>
+</article>
+{% endif %}
+
+<section aria-label="My Orders">
   <table>
     <thead>
       <tr>
@@ -21,7 +40,11 @@
       <tr>
         <td>{{ order.id }}</td>
         <td>{{ order.items }}</td>
-        <td>{{ order.status }}</td>
+        <td>
+          <span class="order-status status-{% if order.status.lower() in ['received', 'preparing', 'ready'] %}{{ order.status.lower() }}{% else %}complete{% endif %}">
+            {{ order.status|title }}
+          </span>
+        </td>
       </tr>
       {% endfor %}
     </tbody>

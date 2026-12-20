@@ -303,7 +303,12 @@ def next_order_status(order_id):
 @login_required
 def order_history():
     orders = get_db().execute(
-        "SELECT * FROM orders WHERE user_id = ? ORDER BY id DESC",
+        "SELECT * FROM orders WHERE user_id = ? "
+        "ORDER BY CASE status "
+        "WHEN 'received' THEN 0 "
+        "WHEN 'preparing' THEN 1 "
+        "WHEN 'ready' THEN 2 "
+        "ELSE 3 END, id DESC",
         (g.user["id"],),
     ).fetchall()
     return render_template("orders.html", orders=orders)
