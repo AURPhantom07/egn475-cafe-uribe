@@ -11,12 +11,10 @@
             <li><strong>Café Calle Ocho</strong></li>
         </ul>
         <ul>
-            <li><a href="{{ url_for('index') }}">Home</a></li>
-            <li><a href="{{ url_for('menu') }}">Menu</a></li>
-            <li><a href="{{ url_for('new_order') }}">Order</a></li>
-            <li><a href="{{ url_for('kitchen') }}">Kitchen</a></li>
-            <li><a href="{{ url_for('order_history') }}">History</a></li>
-            <li><a href="{{ url_for('add_item') }}">Add Item</a></li>
+            <li><a href="{{ url_for('index') }}"{% if request.path == url_for('index') %} aria-current="page" style="font-weight: bold; text-decoration: underline;"{% endif %}>Home</a></li>
+            <li><a href="{{ url_for('menu') }}"{% if request.path == url_for('menu') %} aria-current="page" style="font-weight: bold; text-decoration: underline;"{% endif %}>Menu</a></li>
+            <li><a href="{{ url_for('new_order') }}"{% if request.path == url_for('new_order') %} aria-current="page" style="font-weight: bold; text-decoration: underline;"{% endif %}>Order</a></li>
+            <li><a href="{{ url_for('order_history') }}"{% if request.path == url_for('order_history') %} aria-current="page" style="font-weight: bold; text-decoration: underline;"{% endif %}>History</a></li>
         </ul>
     </nav>
     
@@ -26,5 +24,14 @@
             {% endfor %}
         {% block content %}{% endblock %}
     </main>
+    <footer class="container">
+        <nav aria-label="Staff">
+            <ul>
+                <li><small>Staff</small></li>
+                <li><small><a href="{{ url_for('kitchen') }}"{% if request.path == url_for('kitchen') %} aria-current="page" style="font-weight: bold; text-decoration: underline;"{% endif %}>Kitchen</a></small></li>
+                <li><small><a href="{{ url_for('add_item') }}"{% if request.path == url_for('add_item') %} aria-current="page" style="font-weight: bold; text-decoration: underline;"{% endif %}>Add Item</a></small></li>
+            </ul>
+        </nav>
+    </footer>
 </body>
 </html>
