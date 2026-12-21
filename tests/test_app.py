@@ -1,5 +1,6 @@
 from conftest import login
 from db import get_db
+from werkzeug.security import check_password_hash
 
 
 def test_home_page_returns_200(client):
@@ -10,6 +11,36 @@ def test_home_page_returns_200(client):
 def test_menu_page_returns_200(client):
     response = client.get("/menu")
     assert response.status_code == 200
+
+
+def test_registration_saves_customer_and_redirects_to_login(client, app):
+    response = client.post(
+        "/register",
+        data={"username": "new-customer", "password": "valid-pass-123"},
+    )
+
+    assert response.status_code == 302
+    assert response.headers["Location"].endswith("/login")
+
+    with app.app_context():
+        user = get_db().execute(
+            "SELECT username, password_hash, role FROM users WHERE username = ?",
+            ("new-customer",),
+        ).fetchone()
+
+    assert user["username"] == "new-customer"
+    assert check_password_hash(user["password_hash"], "valid-pass-123")
+    assert user["role"] == "customer"
+
+
+def test_registration_handles_duplicate_username(client):
+    response = client.post(
+        "/register",
+        data={"username": "customer1", "password": "valid-pass-123"},
+    )
+
+    assert response.status_code == 200
+    assert b"That username is taken" in response.data
 
 
 def test_customer_can_place_order_and_is_redirected(client, app):
