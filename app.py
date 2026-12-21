@@ -103,6 +103,10 @@ def register():
         username = (request.form.get("username") or "").strip()
         password = request.form.get("password")
 
+        if not re.fullmatch(r"[A-Za-z0-9_]+", username):
+            flash("Username may only contain letters, numbers, and underscores")
+            return render_template("register.html", username=username), 400
+
         if not username or not password or len(password) < 8 or password.strip() == "":
             flash("Enter a username and a password of at least 8 non-whitespace characters.")
             return render_template("register.html", username=username)

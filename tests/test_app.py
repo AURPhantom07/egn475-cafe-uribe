@@ -16,7 +16,7 @@ def test_menu_page_returns_200(client):
 def test_registration_saves_customer_and_redirects_to_login(client, app):
     response = client.post(
         "/register",
-        data={"username": "new-customer", "password": "valid-pass-123"},
+        data={"username": "new_customer", "password": "valid-pass-123"},
     )
 
     assert response.status_code == 302
@@ -25,10 +25,10 @@ def test_registration_saves_customer_and_redirects_to_login(client, app):
     with app.app_context():
         user = get_db().execute(
             "SELECT username, password_hash, role FROM users WHERE username = ?",
-            ("new-customer",),
+            ("new_customer",),
         ).fetchone()
 
-    assert user["username"] == "new-customer"
+    assert user["username"] == "new_customer"
     assert check_password_hash(user["password_hash"], "valid-pass-123")
     assert user["role"] == "customer"
 
@@ -45,21 +45,42 @@ def test_registration_handles_duplicate_username(client):
 
 def test_registration_rejects_empty_or_whitespace_credentials(client, app):
     invalid_credentials = [
-        {"username": "   ", "password": "valid-pass-123"},
-        {"username": "new-user", "password": "        "},
-        {"username": "new-user", "password": "short"},
-        {"username": "new-user"},
+        (
+            {"username": "   ", "password": "valid-pass-123"},
+            400,
+            b"Username may only contain letters, numbers, and underscores",
+        ),
+        ({"username": "new_user", "password": "        "}, 200, b"Enter a username"),
+        ({"username": "new_user", "password": "short"}, 200, b"Enter a username"),
+        ({"username": "new_user"}, 200, b"Enter a username"),
     ]
 
-    for credentials in invalid_credentials:
+    for credentials, status, message in invalid_credentials:
         response = client.post("/register", data=credentials)
 
-        assert response.status_code == 200
-        assert b"Enter a username" in response.data
+        assert response.status_code == status
+        assert message in response.data
 
     with app.app_context():
         user = get_db().execute(
-            "SELECT id FROM users WHERE username = ?", ("new-user",)
+            "SELECT id FROM users WHERE username = ?", ("new_user",)
+        ).fetchone()
+
+    assert user is None
+
+
+def test_registration_rejects_username_with_markup(client, app):
+    response = client.post(
+        "/register",
+        data={"username": "<b>hello</b>", "password": "valid-pass-123"},
+    )
+
+    assert response.status_code == 400
+    assert b"Username may only contain letters, numbers, and underscores" in response.data
+
+    with app.app_context():
+        user = get_db().execute(
+            "SELECT id FROM users WHERE username = ?", ("<b>hello</b>",)
         ).fetchone()
 
     assert user is None
