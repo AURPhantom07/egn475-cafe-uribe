@@ -43,6 +43,28 @@ def test_registration_handles_duplicate_username(client):
     assert b"That username is taken" in response.data
 
 
+def test_registration_rejects_empty_or_whitespace_credentials(client, app):
+    invalid_credentials = [
+        {"username": "   ", "password": "valid-pass-123"},
+        {"username": "new-user", "password": "        "},
+        {"username": "new-user", "password": "short"},
+        {"username": "new-user"},
+    ]
+
+    for credentials in invalid_credentials:
+        response = client.post("/register", data=credentials)
+
+        assert response.status_code == 200
+        assert b"Enter a username" in response.data
+
+    with app.app_context():
+        user = get_db().execute(
+            "SELECT id FROM users WHERE username = ?", ("new-user",)
+        ).fetchone()
+
+    assert user is None
+
+
 def test_customer_can_place_order_and_is_redirected(client, app):
     login(client, "customer1")
 
@@ -72,6 +94,50 @@ def test_customer_can_place_order_and_is_redirected(client, app):
     assert order["items"] == item["name"]
     assert order["user_id"] == customer["id"]
     assert order["status"] == "received"
+
+
+def test_order_rejects_quantities_outside_allowed_range(client, app):
+    login(client, "customer1")
+
+    with app.app_context():
+        db = get_db()
+        item = db.execute(
+            "SELECT id FROM items WHERE available = 1 ORDER BY id LIMIT 1"
+        ).fetchone()
+        order_count = db.execute("SELECT COUNT(*) FROM orders").fetchone()[0]
+
+    for quantity in (None, "0", "21", "600", "invalid"):
+        data = {"item": item["id"]}
+        if quantity is not None:
+            data["quantity"] = quantity
+        response = client.post("/order/new", data=data)
+
+        assert response.status_code == 200
+        assert b"Quantity must be between 1 and 20." in response.data
+
+    with app.app_context():
+        assert get_db().execute("SELECT COUNT(*) FROM orders").fetchone()[0] == order_count
+
+
+def test_order_rejects_unavailable_item_without_saving(client, app):
+    login(client, "customer1")
+
+    with app.app_context():
+        db = get_db()
+        item = db.execute("SELECT id FROM items ORDER BY id LIMIT 1").fetchone()
+        db.execute("UPDATE items SET available = 0 WHERE id = ?", (item["id"],))
+        db.commit()
+        order_count = db.execute("SELECT COUNT(*) FROM orders").fetchone()[0]
+
+    response = client.post(
+        "/order/new", data={"item": item["id"], "quantity": "1"}
+    )
+
+    assert response.status_code == 200
+    assert b"That item is not available." in response.data
+
+    with app.app_context():
+        assert get_db().execute("SELECT COUNT(*) FROM orders").fetchone()[0] == order_count
 
 
 def test_staff_can_open_kitchen(client):

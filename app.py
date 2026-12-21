@@ -100,11 +100,11 @@ def index():
 @app.route("/register", methods=["GET", "POST"])
 def register():
     if request.method == "POST":
-        username = request.form.get("username", "")
-        password = request.form.get("password", "")
+        username = (request.form.get("username") or "").strip()
+        password = request.form.get("password")
 
-        if len(password) < 8:
-            flash("Password must be at least 8 characters long.")
+        if not username or not password or len(password) < 8 or password.strip() == "":
+            flash("Enter a username and a password of at least 8 non-whitespace characters.")
             return render_template("register.html", username=username)
 
         db = get_db()
@@ -240,18 +240,31 @@ def edit_item(item_id):
 def new_order():
     db = get_db()
 
+    def render_order_form():
+        items = db.execute(
+            "SELECT id, name, category, price_cents FROM items "
+            "WHERE available = 1 ORDER BY name"
+        ).fetchall()
+        return render_template("order_new.html", items=items)
+
     if request.method == "POST":
         item_id = request.form.get("item", type=int)
         quantity = request.form.get("quantity", type=int)
-        if item_id is None or quantity is None or quantity < 1:
-            flash("Select an item and enter a valid quantity.")
-            return redirect(url_for("new_order"))
+        if quantity is None or quantity < 1 or quantity > 20:
+            flash("Quantity must be between 1 and 20.")
+            return render_order_form()
+        if item_id is None:
+            flash("Select an item.")
+            return render_order_form()
 
         item = db.execute(
-            "SELECT name FROM items WHERE id = ? AND available = 1", (item_id,)
+            "SELECT name, available FROM items WHERE id = ?", (item_id,)
         ).fetchone()
         if item is None:
             abort(404)
+        if not item["available"]:
+            flash("That item is not available.")
+            return render_order_form()
 
         order_items = item["name"]
         if quantity > 1:
@@ -265,10 +278,7 @@ def new_order():
         flash("Order placed!")
         return redirect(url_for("order_history"))
 
-    items = db.execute(
-        "SELECT id, name, category, price_cents FROM items WHERE available = 1 ORDER BY name"
-    ).fetchall()
-    return render_template("order_new.html", items=items)
+    return render_order_form()
 
 @app.route("/kitchen")
 @login_required
